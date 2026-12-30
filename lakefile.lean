@@ -7,6 +7,10 @@ package «cellular-automatas» where
 lean_lib «CellularAutomatas» where
   -- add library configuration options here
 
+lean_lib «other» where
+  srcDir := "other"
+  roots := #[`compose, `test_compose]
+
 @[default_target]
 lean_exe «hello» where
   root := `Main

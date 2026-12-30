@@ -148,12 +148,6 @@ theorem one_step_speed_up_dead (C: tCellAutomata.{u}) (h1: ∀ n, C.t n ≥ n) (
 
   omega
 
-theorem tCellAutomata.linear_time_dead_border (C: tCellAutomata) (h: ∃ c, ∀ n, C.t n ≤ c * (n + 1)): ∃ C': tCellAutomata,
-    C'.L = C.L
-    ∧ C'.t = C.t
-    ∧ C'.dead C'.border := by
-  sorry
-
 
 theorem one_step_speed_up (C: tCellAutomata.{u}) (h1: ∃ c, ∀ n, C.t n ≤ c * (n + 1)) (h2: ∀ n, C.t n ≥ n):
   ∃ C': tCellAutomata.{u},

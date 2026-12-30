@@ -4,6 +4,8 @@ import CellularAutomatas.ca
 import CellularAutomatas.common
 import CellularAutomatas.defs
 import CellularAutomatas.find_some
+import other.compose
+import other.test_compose
 
 open Lean Elab Command Term Meta
 

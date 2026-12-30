@@ -5,7 +5,23 @@ import CellularAutomatas.find_some
 import CellularAutomatas.ca
 
 
-variable [Alphabet]
+variable [A: Alphabet]
+
+def ProductAlphabet (a b: Alphabet) : Alphabet where
+  α := (a.α × b.α)
+  fin := sorry
+
+structure OCellAutomata extends LCellAutomata where
+  Γ: Alphabet
+  o: @Word A → @Word Γ
+  C: @tCellAutomata (ProductAlphabet A Γ)
+
+def zip (w1: @Word A) (w2: @Word Γ): @Word (ProductAlphabet A Γ) :=
+  List.zipWith (·,·) w1 w2
+
+def OCellAutomata.L (C: @OCellAutomata A): Language α := fun w =>
+  (zip w (C.o w)) ∈ @C.C.L (ProductAlphabet A C.Γ)
+
 
 
 
